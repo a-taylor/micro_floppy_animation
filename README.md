@@ -6,7 +6,7 @@ An interactive 3D model of the 3.5-inch micro floppy disk, the kind that was eve
 
 ## Try it
 
-Download [`floppy.html`](floppy.html) and open it in a browser. It's one self-contained file that works offline.
+**[Open it in your browser](https://a-taylor.github.io/micro_floppy_animation/floppy.html)**, or download [`floppy.html`](floppy.html). It's one self-contained file that works offline.
 
 | Do this | What happens |
 | --- | --- |
