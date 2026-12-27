@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Micro floppy disk</title>
+<meta name="claude:search" content="Interactive 3D animation of a 3.5-inch micro floppy disk (diskette), modelled to its published dimensions. The metal shutter slides open and shut and the magnetic disk spins when revealed. People can drag the shutter, slide the write-protect tab, orbit, flip the disk over, change spin speed and pull it apart into an exploded view. Black disk with a handwritten label on a computer-beige background.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { color-scheme: light; --case: #d6cfbd; --ink: #1c1b19; --key: #ebe6d8; --edge: #a89f88; --red: #b52f26; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body { margin: 0; display: flex; flex-direction: column; overflow: hidden; color: var(--ink);
+  background: radial-gradient(120% 90% at 40% 30%, #e9e4d6, var(--case) 55%, #bfb7a2);
+  font: 16px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+header { position: absolute; z-index: 2; padding: 20px 24px; pointer-events: none; }
+h1 { margin: 0; font-size: clamp(20px, 2.6vw, 30px); font-weight: 700; line-height: 1.05; letter-spacing: -.015em; }
+#status { margin: 6px 0 0; min-height: 1.4em; }
+#write { min-width: 9.8em; }
+#stage { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+#stage canvas { position: absolute; inset: 0; display: block; touch-action: none; opacity: 0; transition: opacity .5s; }
+.ready #stage canvas { opacity: 1; }
+#captions { position: absolute; inset: 0; pointer-events: none; opacity: 0; overflow: hidden; }
+#captions span { position: absolute; left: 0; top: 0; padding: 2px 8px; border-radius: 3px; white-space: nowrap;
+  background: #fbf9f2; font-size: 13px; box-shadow: 0 1px 2px #0003; }
+#captions svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#captions path { fill: none; stroke: var(--red); stroke-width: 1.5; }
+#captions circle { fill: var(--red); stroke: #fbf9f2; stroke-width: 1; }
+footer { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; justify-content: center;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--edge); background: #cbc3af; }
+button { min-height: 44px; padding: 0 18px; font: inherit; font-weight: 500; color: inherit; cursor: pointer;
+  background: var(--key); border: 1px solid var(--edge); border-bottom-width: 3px; border-radius: 5px; }
+button:hover { background: #f6f2e7; }
+button:active { border-bottom-width: 1px; padding-top: 2px; }
+button[aria-pressed=true] { background: var(--ink); color: #f6f2e7; border-color: var(--ink); }
+#play { min-width: 86px; } #explode { min-width: 124px; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.speed { display: flex; align-items: center; gap: 10px; }
+.speed output { width: 4.6em; font-variant-numeric: tabular-nums; }
+input[type=range] { width: 150px; height: 44px; margin: 0; accent-color: var(--red); }
+@media (max-width: 600px) {
+  header { padding: 14px 16px; }
+  footer { gap: 8px 6px; } footer > button { flex: 1 1 auto; font-size: 15px; } footer button, #play, #explode { padding: 0 8px; min-width: 0; }
+  #captions span { font-size: 11px; padding: 1px 5px; }
+  .speed { flex: 1 1 100%; justify-content: center; } input[type=range] { flex: 1; width: auto; }
+}
+@media (prefers-reduced-motion: reduce) { #stage canvas { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>3.5-inch micro floppy disk</h1>
+  <p id="status">Loading</p>
+</header>
+<main id="stage" aria-label="3D floppy disk. Drag the metal shutter to open it, drag elsewhere to turn the disk."><div id="captions"></div></main>
+<footer>
+  <button id="play" title="Space">Pause</button>
+  <button id="flip" title="F">Flip</button>
+  <button id="explode" title="E">Explode</button>
+  <button id="reset" title="R">Reset view</button>
+  <button id="write" title="Slide the write-protect tab (W)">Write-protected</button>
+  <div class="speed">
+    <label for="speed">Spin</label>
+    <input id="speed" type="range" min="5" max="300" step="5" value="45">
+    <output id="rpm" for="speed">45 rpm</output>
+    <button id="real" title="Real drives spin at 300 rpm">Real speed</button>
+  </div>
+</footer>
+<script type="module" src="main.js"></script>
+</body>
+</html>
